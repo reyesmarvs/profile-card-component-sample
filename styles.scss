@@ -1,0 +1,128 @@
+$blue: hsl(185, 75%, 39%);
+$navy: hsl(229, 23%, 23%);
+$gray: hsl(227, 10%, 46%);
+$light-gray: hsl(225, 10%, 92%);
+$default-font: "Kumbh Sans", sans-serif;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $default-font;
+  color: $navy;
+  background-color: $blue;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+}
+
+main {
+  background-image:
+    url("./images/bg-pattern-top.svg"), url("./images/bg-pattern-bottom.svg");
+  background-repeat: no-repeat;
+  background-attachment: fixed, fixed;
+  background-size: contain;
+  background-position:
+    -160px -490px,
+    1150px 600px;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .profile-card {
+    margin: 0 1em;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    text-align: center;
+
+    .card-header {
+      background-image: url("../images/bg-pattern-card.svg");
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-color: $blue;
+
+      img {
+        width: 100%;
+        display: block;
+      }
+    }
+
+    .card-body {
+      padding-top: 1.5rem;
+      position: relative;
+
+      .profile-image {
+        img {
+          width: 100%;
+          max-width: 100px;
+          height: 100px;
+          border: 5px solid white;
+          border-radius: 50%;
+          position: absolute;
+          top: -50px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+      }
+
+      .profile-info {
+        margin-top: 3rem;
+        margin-bottom: 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+
+        .name {
+          font-size: clamp(1.2rem, 10vw, 1.5rem);
+          margin-bottom: 0.5rem;
+          display: flex;
+          justify-content: center;
+          gap: 0.8rem;
+
+          .age {
+            font-weight: normal;
+            color: $gray;
+          }
+        }
+        .location {
+          color: $gray;
+          font-size: 1rem;
+        }
+      }
+
+      .profile-stats {
+        display: flex;
+        justify-content: center;
+        gap: clamp(1.5rem, 4vw, 5rem);
+        border-top: 1px solid $light-gray;
+        padding: 2rem 3rem;
+
+        .stat {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 0.3rem;
+
+          .stat-number {
+            font-weight: bold;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+          }
+          .stat-label {
+            color: $gray;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+          }
+        }
+      }
+    }
+  }
+}
