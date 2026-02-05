@@ -14,6 +14,12 @@ body {
   font-family: $default-font;
   color: $navy;
   background-color: $blue;
+  background-image:
+    url("./images/bg-pattern-top.svg"), url("./images/bg-pattern-bottom.svg");
+  background-repeat: no-repeat;
+  background-position:
+    right 45vw bottom 41vh,
+    left 39vw top 45vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -21,14 +27,6 @@ body {
 }
 
 main {
-  background-image:
-    url("./images/bg-pattern-top.svg"), url("./images/bg-pattern-bottom.svg");
-  background-repeat: no-repeat;
-  background-attachment: fixed, fixed;
-  background-size: contain;
-  background-position:
-    -160px -490px,
-    1150px 600px;
   width: 100%;
   height: 100dvh;
   display: flex;
@@ -56,36 +54,28 @@ main {
     }
 
     .card-body {
-      padding-top: 1.5rem;
-      position: relative;
-
       .profile-image {
         img {
-          width: 100%;
-          max-width: 100px;
-          height: 100px;
+          max-width: 34.5%;
           border: 5px solid white;
           border-radius: 50%;
-          position: absolute;
-          top: -50px;
-          left: 50%;
-          transform: translateX(-50%);
+          margin-block-start: -3.75rem;
         }
       }
 
       .profile-info {
-        margin-top: 3rem;
-        margin-bottom: 2rem;
+        margin-block: 0.75rem 1.75rem;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 0.3rem;
 
         .name {
-          font-size: clamp(1.2rem, 10vw, 1.5rem);
+          font-size: clamp(1.2rem, 10vw, 1.3rem);
           margin-bottom: 0.5rem;
           display: flex;
           justify-content: center;
+          flex-wrap: wrap;
           gap: 0.8rem;
 
           .age {
@@ -103,8 +93,9 @@ main {
         display: flex;
         justify-content: center;
         gap: clamp(1.5rem, 4vw, 5rem);
+        flex-wrap: wrap;
         border-top: 1px solid $light-gray;
-        padding: 2rem 3rem;
+        padding: 2rem;
 
         .stat {
           display: flex;
